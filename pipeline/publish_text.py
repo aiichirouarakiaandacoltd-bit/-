@@ -51,14 +51,20 @@ def _ledger_date(field: str) -> str:
     return head
 
 
-def image_credits(pdir: Path) -> str:
+def image_credits(pdir: Path, site_lines: dict | None = None) -> str:
     """表紙と本編で使った画像を台帳から集め、掲載元・提供元を出す。"""
     import json
     used = set()
     shots = pdir / "output" / "shots.json"
-    if shots.exists():
+    scenes = pdir / "scenes.json"
+    if shots.exists() and not (scenes.exists() and scenes.stat().st_mtime > shots.stat().st_mtime):
         for s in json.loads(shots.read_text(encoding="utf-8")):
             for i in ((s.get("compare") or {}).get("images") or [s.get("image")]):
+                if i:
+                    used.add(i)
+    elif scenes.exists():  # 2026-11-30: 直しで scenes.json が書き出しより新しい時は、書き出し前でも場面設計の写真で数える
+        for s in json.loads(scenes.read_text(encoding="utf-8")):
+            for i in (s.get("images") or [s.get("image")]) + ((s.get("compare") or {}).get("images") or []):
                 if i:
                     used.add(i)
     ty = pdir / "thumb.yaml"
@@ -98,7 +104,8 @@ def image_credits(pdir: Path) -> str:
         span = f"{jp(ds[0])}〜{jp(ds[-1])}" if len(ds) > 1 else (jp(ds[0]) if ds else "")
         # 掲載ページに年月日の記載がない写真(ご近影など)があれば、期間の外にあることを書き添える(事実確認の指摘 2026-11-26)
         extra = "、および年月日の記載がないご近影などのページ" if len(ds) < len(dates) else ""
-        lines.append(f"写真：{site}ウェブサイト（{span}の各行事ページ{extra}掲載写真）")
+        # publish.yaml の image_credit_lines: {掲載サイト名: 行} があれば、その行を使う(事実確認係の指定した期間の書き方。2026-11-30)
+        lines.append((site_lines or {}).get(site) or f"写真：{site}ウェブサイト（{span}の各行事ページ{extra}掲載写真）")
     if commons:
         lines.append("写真：Wikimedia Commons（" + "、".join(commons) + "）")
     seen_sup = set()
@@ -170,11 +177,13 @@ def build(project: str) -> bool:
                         or f"皆さまは、{spec['question_topic']}について、どのように感じられましたか。")  # 本書第1-5章4: 動画の締めくくりの問いとそろえる
                .replace("{{QUESTION_TOPIC}}", spec["question_topic"])
                .replace("{{REFERENCES}}", refs)
-               .replace("{{IMAGE_CREDITS}}", image_credits(pdir))
+               .replace("{{IMAGE_CREDITS}}", image_credits(pdir, spec.get("image_credit_lines")))
                .replace("{{SUBJECT_AREA}}", spec.get("subject_area", "皇室、歴史、国際親善"))
                .replace("{{RELATED_ORGS}}", spec["related_orgs"])
                .replace("{{UNCONFIRMED_NOTE}}", spec.get("unconfirmed_note") or DEFAULT_UNCONFIRMED)
                .replace("{{HASHTAGS}}", ", ".join(tags) + ","))  # 最後のハッシュタグにもカンマ
+    if spec.get("comment_request"):  # 2026-11-30: 決まりの確認(賛否を誘わない)で「ご意見」を「ご感想」等に変える時。無ければテンプレートのまま
+        desc = desc.replace("ぜひコメント欄でご意見をお聞かせください。", spec["comment_request"].strip())
     if "**" in desc or re.search(r"(?m)^#{1,6} ", desc):
         errs.append("説明文にマークダウン記号(** や 見出しの#)が残っている")
     if "{{" in desc:
