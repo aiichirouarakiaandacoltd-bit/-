@@ -9,7 +9,7 @@
 ## 2. PCでの置き方(推奨: Windows の WSL2 + Ubuntu)
 - このシステムは Linux 前提(bin/kabu は bash、FFmpeg・VOICEVOX Linux 版・フォントのパス)。Windows に直接置くより、**WSL2 の Ubuntu の中で動かす**のが移行が少ない。外付けHDDは WSL から /mnt/d/皇室素材ライブラリ で読める(ドライブ文字が変わったら /mnt/e など。00_管理データ/library_id.json で同じHDDか見分ける)。
 - 置き場所: WSL の中で `git clone <リポジトリ> ~/kabu`、ブランチ claude/focused-mendel-ngz321。
-- **GitHub に入っていないファイル(約140MB)**: Googleドライブの「kabu_carry_20261201.tar.gz」を ~/kabu で `tar -xzf kabu_carry_20261201.tar.gz` で展開する(state/・research/ の生データ・projects/*/assets など)。書き出した動画と納品物(delivery/ の mp4・png)は荒木さんに送付済みなので入れていない。
+- **GitHub に入っていないファイル(約140MB)**: 荒木さんにチャットで送ったファイル「kabu_carry_20261201.tar.gz」(約110MB・sha256 a98a81f8abd937f19a540504b71e99dcda6506cf6b3034218395b1d8fa211928)を ~/kabu に置き、 ~/kabu で `tar -xzf kabu_carry_20261201.tar.gz` で展開する(state/・research/ の生データ・projects/*/assets など)。書き出した動画と納品物(delivery/ の mp4・png)は荒木さんに送付済みなので入れていない。
 - 道具: `sudo apt install -y python3-pip ffmpeg fonts-noto-cjk` → `pip install -r requirements.txt pyyaml` → `python3 -m pipeline.env_check`(VOICEVOX エンジンを確認・導入する。localhost:50021)。字幕の書体は templates/fonts/ に同梱。
 - **パスの直し**: 表紙の作り方のスクリプトに `/home/user/-/` が直書きされている(projects/KB-20261130-0[23]/thumb/make_cover.py、projects/PLAN-20261127-DRAMA/thumb_v3/make_v3.py ほか thumb_* 以下)。置き場所に合わせて、リポジトリの位置から求める形に直す(最初の作業)。本体(pipeline/・bin/kabu)は相対パスで動く。
 - 試運転: `bin/kabu run qa --job KB-20261130-02`(書き出し済みの検査)→ 問題なければ `bin/kabu run render --job KB-20261130-02` で1本書き出し直して、クラウドの版と見比べる。
