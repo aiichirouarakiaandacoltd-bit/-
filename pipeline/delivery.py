@@ -62,7 +62,7 @@ def build(cfg_path: str) -> Path:
     cfg = yaml.safe_load(open(cfg_path, encoding="utf-8"))
     out = ROOT / "delivery" / cfg["name"]
     out.mkdir(parents=True, exist_ok=True)
-    L, shorts = cfg["long"], cfg.get("shorts", [])
+    L, shorts = cfg.get("long"), cfg.get("shorts", [])  # ショートだけの納品は long を省ける(第6-2章「片方だけのときはその部分だけ」)
     sec, problems = [], []
 
     def card(no: str, head: str, body: str) -> None:
@@ -72,30 +72,31 @@ def build(cfg_path: str) -> Path:
         return (f'<div class="t"><pre id="{key}">{html.escape(text)}</pre>'
                 f'<button data-t="{key}">コピー</button></div>')
 
-    # ① 長尺動画
-    v = _copy(L.get("video"), out / "1_長尺動画")
-    if v.startswith("未完成"): problems.append("① 長尺動画: " + v)
-    card("①", "長尺動画", f"<p class='file'>{html.escape(v)}</p>")
-    # ②③ タイトルと、連動したサムネイル(横に並べる)
-    rows, titles_txt = [], []
-    for t in L["ab_tests"]:
-        tid, title = t["id"], t["title"].strip()
-        if len(title) > 99: problems.append(f"② タイトル{tid}: {len(title)}文字(99文字を超える)")
-        if "#" not in title: problems.append(f"② タイトル{tid}: ハッシュタグがない")
-        th = ROOT / t["thumb"]
-        name = _copy(t["thumb"], out / f"3_長尺_サムネイル_{tid}")
-        img = f'<img src="{_img_uri(th, 640)}" alt="サムネイル{tid}">' if th.exists() else "<p>未完成</p>"
-        if not th.exists(): problems.append(f"③ サムネイル{tid}: 未完成")
-        rows.append(f'<div class="pair"><div><h3>パターン{tid}</h3>{copybox("title" + tid, title)}</div>'
-                    f'<figure>{img}<figcaption>{html.escape(name)}</figcaption></figure></div>')
-        titles_txt.append(f"【パターン{tid}】\n{title}\n(サムネイル: {name})")
-    (out / "2_長尺_タイトル.txt").write_text("\n\n".join(titles_txt) + "\n", encoding="utf-8")
-    card("②③", "タイトル(ハッシュタグ付き)と、連動したサムネイル", "".join(rows))
-    # ④ 長尺の説明文
-    desc = _read_text(L.get("description", "")) if L.get("description") else ""
-    if not desc: problems.append("④ 長尺の説明文: 未完成")
-    (out / "4_長尺_説明文.txt").write_text(desc + "\n", encoding="utf-8")
-    card("④", "長尺動画の説明文", copybox("desc_long", desc or "未完成"))
+    if L:
+        # ① 長尺動画
+        v = _copy(L.get("video"), out / "1_長尺動画")
+        if v.startswith("未完成"): problems.append("① 長尺動画: " + v)
+        card("①", "長尺動画", f"<p class='file'>{html.escape(v)}</p>")
+        # ②③ タイトルと、連動したサムネイル(横に並べる)
+        rows, titles_txt = [], []
+        for t in L["ab_tests"]:
+            tid, title = t["id"], t["title"].strip()
+            if len(title) > 99: problems.append(f"② タイトル{tid}: {len(title)}文字(99文字を超える)")
+            if "#" not in title: problems.append(f"② タイトル{tid}: ハッシュタグがない")
+            th = ROOT / t["thumb"]
+            name = _copy(t["thumb"], out / f"3_長尺_サムネイル_{tid}")
+            img = f'<img src="{_img_uri(th, 640)}" alt="サムネイル{tid}">' if th.exists() else "<p>未完成</p>"
+            if not th.exists(): problems.append(f"③ サムネイル{tid}: 未完成")
+            rows.append(f'<div class="pair"><div><h3>パターン{tid}</h3>{copybox("title" + tid, title)}</div>'
+                        f'<figure>{img}<figcaption>{html.escape(name)}</figcaption></figure></div>')
+            titles_txt.append(f"【パターン{tid}】\n{title}\n(サムネイル: {name})")
+        (out / "2_長尺_タイトル.txt").write_text("\n\n".join(titles_txt) + "\n", encoding="utf-8")
+        card("②③", "タイトル(ハッシュタグ付き)と、連動したサムネイル", "".join(rows))
+        # ④ 長尺の説明文
+        desc = _read_text(L.get("description", "")) if L.get("description") else ""
+        if not desc: problems.append("④ 長尺の説明文: 未完成")
+        (out / "4_長尺_説明文.txt").write_text(desc + "\n", encoding="utf-8")
+        card("④", "長尺動画の説明文", copybox("desc_long", desc or "未完成"))
     # ⑤〜⑧ ショート(複数本なら 5-1, 5-2 …)
     for i, S in enumerate(shorts, 1):
         sfx = f"-{i}" if len(shorts) > 1 else ""

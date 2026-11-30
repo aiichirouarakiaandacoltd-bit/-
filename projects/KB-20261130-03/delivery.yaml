@@ -1,0 +1,14 @@
+name: 秋篠宮さま会見_速報ショート2本_納品ページ_20261130
+shorts:
+  - video: projects/KB-20261130-03/output/KB-20261130-03_縦型_internal.mp4
+    title: "【秋篠宮さま】61歳のお誕生日会見で語られた、長女・眞子さんへの思いとは… #秋篠宮さま #眞子さん #皇室"
+    covers:
+      - {file: projects/KB-20261130-03/thumb/short_cover_1.png, label: 黒い帯の型}
+      - {file: projects/KB-20261130-03/thumb/short_cover_2_raised.png, label: これまでの比率に引き上げた版}
+    description: projects/KB-20261130-03/publish/description.txt
+  - video: projects/KB-20261130-02/output/KB-20261130-02_縦型_internal.mp4
+    title: "【秋篠宮さま】61歳のお誕生日会見で語られた「あと10年ぐらい」の意味とは… #秋篠宮さま #定年制 #皇室"
+    covers:
+      - {file: projects/KB-20261130-02/thumb/short_cover_1.png, label: 黒い帯の型}
+      - {file: projects/KB-20261130-02/thumb/short_cover_2_raised.png, label: これまでの比率に引き上げた版}
+    description: projects/KB-20261130-02/publish/description.txt
