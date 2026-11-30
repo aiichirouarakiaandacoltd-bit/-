@@ -427,6 +427,14 @@ def _horizontal_box(img, crop, PW, PH, cx, cy, fh, fs, main):
     return out, (x0 + (cx - left) * s, y0 + (cy - top) * s)
 
 
+def _pan_ok(motion: str, fx: float, ww: float, lim: float) -> bool:
+    """パンの窓が写真の端に当たって動かなくなる時は False(当てっこ係の差し戻し 2026-11-30)。"""
+    d = (-1 if motion == "左へパン" else 1) * ww * 0.03
+    c0 = min(max(fx, ww / 2), lim - ww / 2)
+    c1 = min(max(fx + d, ww / 2), lim - ww / 2)
+    return abs(c1 - c0) >= ww * 0.0295  # 途中で止まるのも不可
+
+
 def _motion_z(motion: str, e: float) -> float:
     if motion == "ゆっくり縮小":
         return 1.07 - 0.05 * e
@@ -440,6 +448,8 @@ def _band_frames(band, focus, n: int, W: int, H: int, motion: str):
     PH, PW = bg.shape[:2]
     fw = fg.shape[1]
     fx, fy = focus[0], focus[1] - top
+    if motion in ("左へパン", "右へパン") and not _pan_ok(motion, fx, fw / 1.05, fw):
+        motion = "ゆっくり拡大"  # 端に当たって止まるパンは、ゆっくり拡大に替える
     for k in range(n):
         u = k / max(1, n - 1)
         e = 0.5 - 0.5 * math.cos(math.pi * u)
@@ -465,6 +475,8 @@ def frames_for(pl: np.ndarray, focus, n: int, W: int, H: int, motion: str, band=
         return
     PH, PW = pl.shape[:2]
     Z = PW / W
+    if motion in ("左へパン", "右へパン") and not _pan_ok(motion, focus[0], PW / Z / 1.05, PW):
+        motion = "ゆっくり拡大"  # 端に当たって止まるパンは、ゆっくり拡大に替える
     for k in range(n):
         u = k / max(1, n - 1)
         e = 0.5 - 0.5 * math.cos(math.pi * u)
