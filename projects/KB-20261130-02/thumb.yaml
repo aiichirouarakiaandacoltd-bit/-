@@ -1,0 +1,24 @@
+# 表紙(ショートのカバー) KB-20261130-02 2026-11-30 表紙の係
+型: 確定の型(荒木さん「これでイイです」2026-11-28)= projects/PLAN-20261127-DRAMA/thumb_v3/ の short_cover_1(黒い帯の型)・short_cover_2_raised(パターンBの比率に引き上げた版)
+files:
+  - projects/KB-20261130-02/thumb/short_cover_1.png          # 1080×1920 黒い帯の型
+  - projects/KB-20261130-02/thumb/short_cover_2_raised.png   # 1080×1920 中身を y60〜1400 に縦横比そのままで縮小、1400より下は空ける
+  - projects/KB-20261130-02/thumb/check_heads_1.jpg / check_heads_2_raised.jpg   # お顔・頭の枠(緑)と余白30px(黄)を重ねた目視確認用(公開には使わない)
+texts:   # publish.yaml の title・thumb から(足した言葉なし)
+  - {段: 上の帯1行目, 文言: 61歳のお誕生日会見で語られた, 色: 白, 書体: Noto Sans JP Black}
+  - {段: 上の帯2行目, 文言: 「あと10年ぐらい」, 色: 黄, 書体: Noto Sans JP Black, 原文照合: research/SOKUHOU-20261130/raw/kaiken.txt「そうすると、あと10年ぐらいなんですね、そこまで。」(スクリプトで機械照合)}
+  - {段: 下の帯, 文言: 意味とは…, 色: 白, 書体: Noto Sans JP Black}
+  - {出典(写真の右下・小): "写真:宮内庁 令和8年 秋篠宮皇嗣殿下お誕生日に際してのご近影 /「」:宮内庁 令和8年 お誕生日会見より"}
+photos:
+  - ledger: A001   # assets/KB-20261130-02/A001.jpg(1000×1500)
+    内容: 令和8年 秋篠宮皇嗣殿下お誕生日に際してのご近影(2026-11-30 公表)。殿下お一方・ユリノキの前・正面・穏やかな表情(目線は前)
+    出典: https://www.kunaicho.go.jp/wp-content/uploads/2026/11/hou-r081130-1.jpg(宮内庁)
+    加工: 切り抜き(x130〜870・y250〜1060)と拡大縮小(約1.46倍、1080×1180)のみ。写る方は殿下お一方
+center_image: A001
+check:
+  お顔・頭の枠(書き出し後): [[401, 508, 715, 866]]
+  結果: 文字・出典はすべて枠から30px以上離れている。文字どうしの重なりなし(make_cover.py の check。重なれば書き出さずに止まる)
+  禁止事項: 菊の御紋・赤・怒り汗マーク・矢印・作った台詞なし。皇族方以外の人物なし
+  目視: 2枚とも確認済み(overview_1130.jpg)
+make: python3 projects/KB-20261130-02/thumb/make_cover.py 02   # make_v3.py の T・check・photo・S_raised を流用
+note: KB-20261130-03 の表紙(A008・A012)とは別の写真。A001 は本編の 01-1 でも使用(指揮の指定どおり)。
