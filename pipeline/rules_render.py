@@ -572,11 +572,19 @@ def video_frames(path: str, start: float, n: int, W: int, H: int, end: float | N
     pr.wait()
 
 
-def overlay(W: int, H: int, labels: list[tuple[str, int]], caption: str, credit: str) -> np.ndarray:
-    """人物名(人物ごと)・撮影の日付/場所/行事(隅に小さく)・音声クレジット。RGBA。"""
+def overlay(W: int, H: int, labels: list[tuple[str, int]], caption: str, credit: str, note: str = "") -> np.ndarray:
+    """人物名(人物ごと)・撮影の日付/場所/行事(隅に小さく)・音声クレジット。RGBA。
+    note: お言葉の出典など、人物名・撮影情報とは別に出す短い表示(例「秋篠宮さまの会見より」。scenes.json の source_note。
+    2026-11-30 KB-20261130-03: 話しているのが殿下だと分かるように)。縦型は上の帯の左(人物名と同じ高さ)、横型は上の帯の左下"""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     vert = W < H
+    if note:
+        fn = font(FONT_B, 26 if vert else 22)
+        nw = d.textlength(note, font=fn)
+        nx, ny = (24, int(H * 0.035) + 3) if vert else (24, 46)
+        d.rounded_rectangle((nx - 8, ny - 4, nx + nw + 8, ny + (26 if vert else 22) + 10), 8, fill=(0, 0, 0, 160), outline=GOLD + (255,), width=2)
+        d.text((nx, ny), note, font=fn, fill=GOLD + (255,))
     fs_name = 32 if vert else 30  # 荒木指示 2026-11-21: 人物名・撮影情報は極力小さく(字幕を主役にする)
     name_right = 0  # 横型: 人物名の名札の右端(撮影情報を名札に重ねないため)
     for text, cx in labels:
@@ -873,6 +881,7 @@ def build(project: str, kind: str = "縦型") -> Path:
                                                      if x["scene"] == s["scene"] and x["image"] == img)),
                           "media": "映像" if vid.get(img) else "写真",
                           "diagram": bool(s.get("diagram")),
+                          "note": s.get("source_note", ""),
                           # 第5-3章(2026-11-25): お言葉の一節を大きく見せるカット(at_cut は1始まり)。写真と文字は重ねない
                           "big_quote": s["big_quote"] if (s.get("big_quote")  # 横型・縦型(縦型は 2026-11-26 から quote_card_v)
                                                           and k + 1 == int(s["big_quote"].get("at_cut", 1))) else None})
@@ -891,7 +900,7 @@ def build(project: str, kind: str = "縦型") -> Path:
             sh["media"] = "写真"
             src = str(ROOT / ledger[sh["image"]]["ファイル名"])
             labels = [(sh["person_label"], W // 2)] if sh["person_label"] else []
-            ov = overlay(W, H, labels, sh["caption"], credit)
+            ov = overlay(W, H, labels, sh["caption"], credit, sh.get("note", ""))
             card = quote_card(src, sh["big_quote"], W, H) if W > H else quote_card_v(src, sh["big_quote"], W, H, mains.get(sh["image"]))
             fr = np.ascontiguousarray(np.array(card)[..., ::-1])
             out = blend(fr, ov).tobytes()
@@ -905,7 +914,7 @@ def build(project: str, kind: str = "縦型") -> Path:
                 pl, fo = plate(str(ROOT / ledger[iid]["ファイル名"]), sh["crop"], half, H, main=mains.get(iid))
                 subs.append(list(frames_for(pl, fo, n, half, H, sh["motion"], band=LAST_BAND)))
             sh["media"] = "写真"
-            ov = overlay(W, H, [(labs[0], W // 4), (labs[1], 3 * W // 4)], sh["caption"], credit)
+            ov = overlay(W, H, [(labs[0], W // 4), (labs[1], 3 * W // 4)], sh["caption"], credit, sh.get("note", ""))
             for k in range(n):
                 fr = np.full((H, W, 3), NAVY[::-1], np.uint8)
                 fr[:, :half] = subs[0][k]
@@ -924,7 +933,7 @@ def build(project: str, kind: str = "縦型") -> Path:
             cr = (ledger[sh["image"]].get("クレジット表記") or "").strip()
             if cr and cr not in sh["caption"]:
                 sh["caption"] = f"{sh['caption']} / {cr}" if sh["caption"] else cr
-            ov = overlay(W, H, labels, sh["caption"], credit)
+            ov = overlay(W, H, labels, sh["caption"], credit, sh.get("note", ""))
             if is_video(src):
                 sh["media"] = "映像"
                 st_ = {}
