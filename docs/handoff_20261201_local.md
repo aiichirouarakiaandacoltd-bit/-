@@ -15,7 +15,7 @@
 - 試運転: `bin/kabu run qa --job KB-20261130-02`(書き出し済みの検査)→ 問題なければ `bin/kabu run render --job KB-20261130-02` で1本書き出し直して、クラウドの版と見比べる。
 
 ## 3. 毎朝の見張りの付け直し
-- クラウドの定時の見張り(毎朝 7:47 JST、`bin/kabu run watch`)は、このクラウドのセッションあてで、PCには届かない。ローカルでは、Claude Code の定時実行か Windows のタスクスケジューラ(wsl -e bash -lc "cd ~/kabu && bin/kabu run watch")で付け直す。付け直したら、クラウド側の定時の見張り(trig_0136bVWtgeXBNxzX5MVDivUQ)は止める(荒木さんに確認してから)。
+- クラウドの定時の見張り(毎朝 7:47 JST、`bin/kabu run watch`)は、このクラウドのセッションあてで、PCには届かない。ローカルでは、Claude Code の定時実行か Windows のタスクスケジューラ(wsl -e bash -lc "cd ~/kabu && bin/kabu run watch")で付け直す。クラウド側の定時の見張り(trig_0136bVWtgeXBNxzX5MVDivUQ)は 2026-12-01 に荒木さんの指示で停止済み。ローカルで付け直すかは荒木さんに確認する。
 
 ## 4. 2026-11-30〜12-01 に決まったこと(すべて production_rules.md か handoff に反映済み、または下記)
 - **タイトル・説明文はチャットで地の文にせず、1本ずつコードの枠(テキストボックス)に入れて全文を出す**。説明文は長くても省略しない(第6-2章)。納品ページ `python -m pipeline.delivery <delivery.yaml>`(コピーボタン付き。ショートだけの納品は long を省ける)。
