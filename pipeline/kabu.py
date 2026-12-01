@@ -274,6 +274,8 @@ def cmd_run(a):
             "--impressions", str(a.impressions or 0), "--views", str(a.views or 0))
     elif step == "render":
         _py("pipeline.rules_render", "--project", j, "--kind", kind)
+    elif step == "op":  # 荒木さん指示 2026-12-01: 検査に合格した本編の冒頭に OP 素材を付けた完成版 _final.mp4 を作る
+        _py("pipeline.add_op", "--project", j, "--kind", kind)
     elif step == "qa":
         _py("pipeline.qa_rules", "--project", j, "--kind", kind)
     elif step == "frames":

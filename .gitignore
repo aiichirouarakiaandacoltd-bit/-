@@ -59,3 +59,6 @@ assets/KB-*/*.ogv
 projects/*/*.wav
 projects/*/*.mp3
 projects/*/*.mp4
+
+# OP 素材(荒木さん提供の映像。保管庫は一般公開なので入れない。PC の assets/op/ に置く)
+assets/op/
