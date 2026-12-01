@@ -1,7 +1,12 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 import csv, json, sys, collections
-sys.path.insert(0, "/home/user/-/research/LONG-20261124/deep/scripts"); import yt
-R=[r for r in csv.DictReader(open('/home/user/-/research/LONG-20261124/deep/videos_all.csv')) if r['kind']=='競合']
-S={r['channel']:r for r in csv.DictReader(open('/home/user/-/research/LONG-20261124/deep/channels_summary.csv'))}
+sys.path.insert(0, _REPO + "/research/LONG-20261124/deep/scripts"); import yt
+R=[r for r in csv.DictReader(open(_REPO + '/research/LONG-20261124/deep/videos_all.csv')) if r['kind']=='競合']
+S={r['channel']:r for r in csv.DictReader(open(_REPO + '/research/LONG-20261124/deep/channels_summary.csv'))}
 for r in R: r['v']=int(float(r['views'] or 0)); r['x']=float(r['ratio_to_recent_median'] or 0); r['med']=float(S.get(r['channel'],{}).get('median_views_recent30') or 0)
 R=[r for r in R if r['med']>=5000]
 seen=set(); per=collections.Counter(); top=[]

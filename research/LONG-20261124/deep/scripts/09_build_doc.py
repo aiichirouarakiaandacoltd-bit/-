@@ -1,3 +1,8 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """本文 docs/research/2026-11-24_long_competitors_deep.md を組み立てる(手書きの本文 + 08 で作った表)"""
 R = lambda n: open(f"../raw/{n}").read()
 doc = f'''# 長尺の競合 深掘り調査(2026-11-24・競合調査担当)
@@ -282,5 +287,5 @@ G0で題名は承認済みのため、題名を変える場合は荒木さんの
 | `raw/ref_imgs/` | 参考動画の表紙(高解像度)・場面画像・章の開始画像の元ファイル。チャンネル別一覧の元画像(1,224枚)は容量のため削除済み(`05_sheets.py` で再取得可) |
 | `scripts/yt.py`・`01_discover.py`〜`09_build_doc.py`・`refs.json` | 取得・集計・表作成のスクリプト |
 '''
-open("/home/user/-/docs/research/2026-11-24_long_competitors_deep.md", "w").write(doc)
+open(_REPO + "/docs/research/2026-11-24_long_competitors_deep.md", "w").write(doc)
 print(len(doc))

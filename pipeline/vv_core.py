@@ -1,6 +1,6 @@
 """VOICEVOX CORE(Python版)を直接使う音声合成。エンジンのサーバー起動不要。
 
-配置: /home/user/voicevox/{15.vvm, ort/...}(青山龍星は 15.vvm, style_id=13)
+配置: ~/voicevox/(環境変数 VOICEVOX_DIR で変更可){15.vvm, ort/...}(青山龍星は 15.vvm, style_id=13)
 クレジット表記: 「VOICEVOX:青山龍星」
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import wave
 
 import numpy as np
 
-VV_DIR = os.environ.get("VOICEVOX_DIR", "/home/user/voicevox")
+VV_DIR = os.environ.get("VOICEVOX_DIR", os.path.expanduser("~/voicevox"))
 ORT = f"{VV_DIR}/ort/voicevox_onnxruntime-linux-x64-1.17.3/lib/libvoicevox_onnxruntime.so"
 VVM = f"{VV_DIR}/15.vvm"
 STYLE_AOYAMA_NORMAL = 13

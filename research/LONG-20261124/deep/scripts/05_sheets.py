@@ -1,8 +1,13 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """チャンネル別サムネ一覧(人気上位12+直近8)を作る。画像は downloaded/ に置き(未信頼データ)、sheets/ に一覧を書き出す"""
 import yt, json, glob, os, sys, re
 from PIL import Image, ImageDraw, ImageFont
 yt.DELAY = 0.25
-FONT = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"
+FONT = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"
 f1 = ImageFont.truetype(FONT, 15); f2 = ImageFont.truetype(FONT, 22)
 TH = "../raw/thumbs_mq"; os.makedirs(TH, exist_ok=True); os.makedirs("../sheets", exist_ok=True)
 def mq(vid):

@@ -1,6 +1,11 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """皇室系チャンネルのショート(新しい順60本+人気順30本)を公開ページから取得。CTRは非公開なので『その動画の再生数 ÷ そのチャンネルの直近ショートの中央値』(伸び倍率)で代用する。"""
 import sys, json, csv, os, re, statistics, datetime
-sys.path.insert(0, "/home/user/-/research/LONG-20261124/deep/scripts")
+sys.path.insert(0, _REPO + "/research/LONG-20261124/deep/scripts")
 import yt
 TAB = "EgZzaG9ydHPyBgUKA5oBAA=="
 def parse(d):
@@ -41,7 +46,7 @@ def shorts(cid, sort, n):
         ids = {x["id"] for x in v}; v += [x for x in new if x["id"] not in ids]
     return meta, v[:n]
 # 対象: 長尺調査の競合チャンネル + ショート中心の競合(名前で検索)
-chans = {r["channel_id"]: r["channel"] for r in csv.DictReader(open("/home/user/-/research/LONG-20261124/deep/channels_summary.csv")) if r["kind"] == "競合"}
+chans = {r["channel_id"]: r["channel"] for r in csv.DictReader(open(_REPO + "/research/LONG-20261124/deep/channels_summary.csv")) if r["kind"] == "競合"}
 for name in ["皇室ヴェール", "皇室秘話室", "人生の心つづり", "皇室パンフレット", "雅子さまと愛子さま 皇室ファミリーの絆", "皇室の夢 海外の反応", "みんなの皇室", "それいけ皇室", "皇室秘話", "愛子さま ショート 皇室"]:
     try:
         _, cs = yt.search(name, sp="EgIQAg%3D%3D", pages=1)

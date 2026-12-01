@@ -1,9 +1,14 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """表紙 v6: 荒木さん提示の参考(左に顔の大きな寄り/右に濃紺の文字面・金の帯・極太の白と金の文字)に合わせた型。
 文字はお顔・頭に掛けない(体には掛かってよい)。菊の御紋は使わない(皇室の紋章=公式と誤解されるため)。赤は使わず強調線はラズベリー。"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 D = os.path.dirname(__file__); A = os.path.join(D, "../../../assets/KB-20261124-01")
-SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"; SANS = "/home/user/-/templates/fonts/NotoSansJP-Black.ttf"; SANSB = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"
+SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"; SANS = _REPO + "/templates/fonts/NotoSansJP-Black.ttf"; SANSB = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"
 F = lambda p, s: ImageFont.truetype(p, s, index=0) if p.endswith(".ttc") else ImageFont.truetype(p, s)
 NAVY1, NAVY2 = (14, 24, 48), (28, 44, 82); GOLD1, GOLD2 = (255, 238, 160), (214, 160, 40); WHITE = (255, 255, 255); BERRY = (217, 43, 94)
 

@@ -1,10 +1,15 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """ABテスト用サンプル: 長尺3枚(A 額縁・格調型/B 顔の寄り+文字面/C 競合の3段型)+ショートのカバー1枚。
 題材: 雅子さま 63歳のお誕生日(12/9)・令和7年のご感想(戦後80年)。「」と「後世に伝える」は宮内庁の原文(empress2025)。
 決まり: 文字はお顔・頭に掛けない/菊の御紋・怒り汗マーク・矢印・赤丸・作り台詞・対立の構図なし/赤は使わない(帯はラズベリー)/写真は宮内庁の令和7年ご近影を切り抜き・拡大縮小のみ。"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 D = os.path.dirname(__file__); A = os.path.join(D, "../../../assets/KB-20261124-01")
-SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"; SANS = "/home/user/-/templates/fonts/NotoSansJP-Black.ttf"; SANSB = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"
+SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"; SANS = _REPO + "/templates/fonts/NotoSansJP-Black.ttf"; SANSB = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"
 def F(p, s): return ImageFont.truetype(p, s, index=0) if p.endswith(".ttc") else ImageFont.truetype(p, s)
 NAVY1, NAVY2 = (10, 20, 44), (30, 48, 92); G1, G2, G3 = (255, 242, 180), (222, 172, 52), (150, 105, 25)
 WHITE, YEL, SKY, PINK, BERRY1, BERRY2 = (255, 255, 255), (255, 236, 40), (160, 222, 255), (255, 150, 190), (217, 43, 94), (232, 69, 122)

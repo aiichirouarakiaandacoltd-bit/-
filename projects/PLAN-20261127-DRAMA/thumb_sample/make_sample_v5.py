@@ -1,9 +1,14 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """表紙 v5(採用案Aを洗練): 書体を「明朝の極太(Noto Serif CJK JP Black)+ゴシック(Noto Sans JP Black)」の組み合わせに、
 太い黒縁取りをやめて細い縁+やわらかい影に、帯は赤とピンクの間(ラズベリー #D92B5E→#E8457A のグラデーション)に。"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 D = os.path.dirname(__file__); A = os.path.join(D, "../../../assets/KB-20261124-01")
-SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"; SANS = "/home/user/-/templates/fonts/NotoSansJP-Black.ttf"; SANSB = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"
+SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"; SANS = _REPO + "/templates/fonts/NotoSansJP-Black.ttf"; SANSB = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"
 F = lambda p, s: ImageFont.truetype(p, s, index=0) if p.endswith(".ttc") else ImageFont.truetype(p, s)
 GOLD1, GOLD2, WHITE = (255, 236, 150), (238, 184, 40), (255, 255, 255)
 BAND1, BAND2 = (217, 43, 94), (232, 69, 122)

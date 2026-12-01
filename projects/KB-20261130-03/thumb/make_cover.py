@@ -1,3 +1,8 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 # 速報ショートのカバー(1080×1920) 2026-11-30
 # 確定の型 = projects/PLAN-20261127-DRAMA/thumb_v3/make_v3.py の S()(黒い帯の型)と S_raised()(パターンBの比率に引き上げた版)。
 # 決まり: production_rules.md 第5章・第5-2章4-2・第9章②、handoff_20261127.md 6.
@@ -6,12 +11,12 @@
 # 文字どうしの重なりを機械で検査し、1つでも重なれば書き出さずに止まる(make_v3.py の HEADS と check と同じ考え方)。
 # 使い方: python3 make_cover.py 02   /   python3 make_cover.py 03   (引数なしは置き場所の案件)
 import sys, os
-sys.path.insert(0, "/home/user/-/projects/PLAN-20261127-DRAMA/thumb_gptimage")
+sys.path.insert(0, _REPO + "/projects/PLAN-20261127-DRAMA/thumb_gptimage")
 from compose import text, F, SANS, credit, fit
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
-ROOT = "/home/user/-/"
+ROOT = _REPO + "/"
 YEL = (255, 222, 0); WHITE = (255, 255, 255)   # 確定の型の配色(黒の帯・白・黄)。赤は使わない
 MARGIN = 30
 KAIKEN = ROOT + "research/SOKUHOU-20261130/raw/kaiken.txt"   # 宮内庁 会見全文(事実確認係が照合に使ったもの)

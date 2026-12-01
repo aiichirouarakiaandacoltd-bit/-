@@ -1,5 +1,10 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 import json, glob, statistics, collections, os, sys
-sys.path.insert(0, "/home/user/-/research/LONG-20261124/deep/scripts"); import yt
+sys.path.insert(0, _REPO + "/research/LONG-20261124/deep/scripts"); import yt
 rows=[]; chans=[]
 for f in glob.glob("raw/*.json"):
     d=json.load(open(f)); new=[v for v in d["new"] if v["views"]]

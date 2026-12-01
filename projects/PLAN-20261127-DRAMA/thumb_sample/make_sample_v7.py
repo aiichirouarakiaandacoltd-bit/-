@@ -1,9 +1,14 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """表紙 v7: みんなの皇室・それいけ皇室の「型」(上=黄の極太「」1行/中=写真2枚を左右/下=水色とピンクの極太2行・黒縁)に合わせる。
 中身は事実だけ: 「」は宮内庁の原文、作られた台詞・「衝撃の仕打ち」等の対立語・赤い矢印・怒り/汗マークは使わない。文字はお顔に掛けない。"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 D = os.path.dirname(__file__); A = os.path.join(D, "../../../assets/KB-20261124-01")
-SANS = "/home/user/-/templates/fonts/NotoSansJP-Black.ttf"; SANSB = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"
+SANS = _REPO + "/templates/fonts/NotoSansJP-Black.ttf"; SANSB = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"
 F = lambda p, s: ImageFont.truetype(p, s)
 YEL, SKY, PINK, WHITE = (255, 236, 40), (160, 222, 255), (255, 150, 190), (255, 255, 255)
 

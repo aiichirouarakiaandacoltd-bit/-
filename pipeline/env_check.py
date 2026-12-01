@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VV_URL = "http://127.0.0.1:50021"
-VV_DIR = Path("/home/user/voicevox")
+VV_DIR = Path(__import__("os").environ.get("VOICEVOX_DIR", str(Path.home() / "voicevox")))
 VV_VERSION = "0.26.2"
 BGM_ID = "1NI_d0oPaY1N1QrG1F9MeKY0T7S29Rh9N"
 BGM_DIR = ROOT / "assets" / "bgm"
@@ -149,7 +149,7 @@ def check_font(rep):
         r = sh("fc-list | grep -i 'Noto Sans JP'")
         return "style=Bold" in r.stdout
     if not present():
-        tmp = Path("/home/user/gfonts")
+        tmp = Path.home() / "gfonts"
         if not (tmp / "ofl/notosansjp").exists():
             sh(f"rm -rf {tmp} && GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --filter=blob:none --sparse "
                f"https://github.com/google/fonts {tmp} && cd {tmp} && git sparse-checkout set ofl/notosansjp", 1200)

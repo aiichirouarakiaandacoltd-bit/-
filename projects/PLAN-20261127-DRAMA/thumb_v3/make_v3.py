@@ -1,10 +1,15 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 # 表紙 第3版(2026-11-28): 伸びている競合の型(写真+極太文字だけ。飾り・AI背景なし)
 # 写真は宮内庁の行事写真(切り抜き・拡大縮小のみ。お顔の加工なし)。皇族方以外が写る部分は切り落とす。
 import sys
-sys.path.insert(0, "/home/user/-/projects/PLAN-20261127-DRAMA/thumb_gptimage")
+sys.path.insert(0, _REPO + "/projects/PLAN-20261127-DRAMA/thumb_gptimage")
 from compose import text, F, SERIF, SANS, SANSB, vgrad, credit, fit
 from PIL import Image, ImageDraw
-A = "/home/user/-/assets/"
+A = _REPO + "/assets/"
 P = {  # 台帳の写真と撮影情報
  "tobe":   (A + "KB-20261127-01/A006.jpg", "令和8年5月17日 ご視察(愛媛県砥部町)"),
  "takkyu": (A + "KB-20261122-01/A008.jpg", "令和8年10月11日 卓球競技ご覧(青森市)"),
@@ -13,7 +18,7 @@ P = {  # 台帳の写真と撮影情報
  "chakai": (A + "KB-20261122-02/A012.jpg", "令和8年11月4日 茶会(宮殿)"),
 }
 QUOTE = "あと20年で100年もの月日が"
-assert QUOTE in open("/home/user/-/projects/PLAN-20261127-DRAMA/raw/empress2025.txt").read()
+assert QUOTE in open(_REPO + "/projects/PLAN-20261127-DRAMA/raw/empress2025.txt").read()
 YEL = (255, 222, 0); BLK = (0, 0, 0); WHITE = (255, 255, 255)
 BLUE = (95, 211, 255); PINK = (255, 126, 182)   # 3段の時は3色(荒木指示 2026-11-28)。赤は使わない
 # お顔・頭の範囲(書き出し後の座標。目視で登録し、余白30pxを足して検査する)
@@ -64,7 +69,7 @@ def L1():
     check("L1"); return im
 
 # ---- 長尺② 場面+3段の極太ゴシック型: 一場面を全面、上に黄色の「」、下に白と黄の2行 ----
-EX = "/home/user/-/templates/fonts/extra/"
+EX = _REPO + "/templates/fonts/extra/"
 L2FONT = [SERIF]  # 長尺の型の決まり(Noto Serif CJK Black)にそろえる。荒木指示 2026-11-28「長尺②の書体がダサい」
 def ctext(im, center, s, path, fill, glyph_h, maxw, condense=0.76, stroke=10, bold=2, bottom=None):
     """競合の表紙(荒木さん指定の見本)に合わせた極太ゴシック: 文字の高さで大きさを決め、横を少し詰める(長体)。

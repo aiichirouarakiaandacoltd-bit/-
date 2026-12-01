@@ -1,10 +1,15 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 # 表紙の組み立て: AI背景(bg/) + 宮内庁写真の切り抜き(cut/、画素は無加工) + 文字(明朝・ゴシックの極太)
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Black.ttc"
-SANS = "/home/user/-/templates/fonts/NotoSansJP-Black.ttf"
-SANSB = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"
-SRC = "/home/user/-/assets/KB-20261124-01/"
+SANS = _REPO + "/templates/fonts/NotoSansJP-Black.ttf"
+SANSB = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"
+SRC = _REPO + "/assets/KB-20261124-01/"
 NAVY = (10, 18, 40); WHITE = (255, 255, 255)
 QUOTE = "あと20年で100年もの月日が"   # 宮内庁 原文(raw/empress2025.txt 12行目)と一字一句同じ
 def F(p, s): return ImageFont.truetype(p, s, index=0)

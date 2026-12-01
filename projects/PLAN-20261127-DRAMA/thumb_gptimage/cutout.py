@@ -1,8 +1,13 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 # 切り抜き: Canvaの背景除去(小さい見本)を元写真の輪郭に合わせて拡大する(カラーガイデッドフィルタ)。
 # 顔や体の画素は一切変えない。透明度(どこを残すか)だけを計算する。
 import numpy as np, sys
 from PIL import Image, ImageFilter
-ROOT = "/home/user/-/assets/KB-20261124-01/"
+ROOT = _REPO + "/assets/KB-20261124-01/"
 def box(x, r):
     c = np.cumsum(np.cumsum(np.pad(x, ((r+1, r), (r+1, r)), mode="edge"), 0), 1)
     return (c[2*r+1:, 2*r+1:] - c[:-2*r-1, 2*r+1:] - c[2*r+1:, :-2*r-1] + c[:-2*r-1, :-2*r-1]) / (2*r+1)**2

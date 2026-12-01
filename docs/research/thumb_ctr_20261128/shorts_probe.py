@@ -1,4 +1,9 @@
-import sys, json; sys.path.insert(0, "/home/user/-/research/LONG-20261124/deep/scripts")
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
+import sys, json; sys.path.insert(0, _REPO + "/research/LONG-20261124/deep/scripts")
 import yt
 SHORTS_TAB = "EgZzaG9ydHPyBgUKA5oBAA%3D%3D"
 d = yt.api("browse", {"browseId": "UCXbDey6pEEbrXl4RQ32CcDw", "params": "EgZzaG9ydHPyBgUKA5oBAA=="})

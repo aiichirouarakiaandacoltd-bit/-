@@ -1,9 +1,14 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 """参考動画: 高解像度サムネ + 自動生成の場面画像(hq1〜3) + 章の開始画像 を取得し、一覧画像を作る"""
 import yt, json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 yt.DELAY = 0.3
 R = json.load(open("refs.json")); D = "../raw/details"; T = "../raw/ref_imgs"; os.makedirs(T, exist_ok=True)
-F = "/home/user/-/templates/fonts/NotoSansJP-Bold.ttf"; f1 = ImageFont.truetype(F, 16); f2 = ImageFont.truetype(F, 22)
+F = _REPO + "/templates/fonts/NotoSansJP-Bold.ttf"; f1 = ImageFont.truetype(F, 16); f2 = ImageFont.truetype(F, 22)
 def dl(url, fp):
     if os.path.exists(fp): return True
     try:

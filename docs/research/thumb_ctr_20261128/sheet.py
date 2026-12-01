@@ -1,6 +1,11 @@
+import os as _os
+# リポジトリの位置(bin/kabu がある場所)をこのファイルから求める
+_REPO = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_REPO, "bin", "kabu")) and _os.path.dirname(_REPO) != _REPO:
+    _REPO = _os.path.dirname(_REPO)
 import json, sys
 from PIL import Image, ImageDraw, ImageFont
-F=ImageFont.truetype("/home/user/-/templates/fonts/NotoSansJP-Bold.ttf",15)
+F=ImageFont.truetype(_REPO + "/templates/fonts/NotoSansJP-Bold.ttf",15)
 def sheet(items, out, folder, tw=480, th=270, cols=4, vertical=False):
     if vertical: tw, th, cols = 270, 480, 6
     rows=(len(items)+cols-1)//cols; W=cols*(tw+8)+8; H=rows*(th+52)+8
