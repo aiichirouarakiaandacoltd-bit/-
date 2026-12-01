@@ -261,6 +261,10 @@ def cmd_run(a):
     elif step == "images":  # 例: bin/kabu run images --auto 愛子 --months 202610 202611 [--pages URL...] [--commons "Princess Aiko"]
         _py("pipeline.collect_images", "--project", j, "--pages", *(a.pages or []), "--commons", *(a.commons or []),
             *(["--auto", a.auto, "--months", *(a.months or [])] if a.auto else []))
+    elif step == "library":  # 素材ライブラリ(外付けHDD)から取り出す: bin/kabu run library --person 天皇陛下 --event 即位 --n 3 [--list]
+        _py("pipeline.sozai_library", "--project", j, "--n", str(a.n or 5),
+            *sum(([f"--{x}", getattr(a, x)] for x in ("person", "event", "place", "decade", "keyword", "kind", "scene") if getattr(a, x)), []),
+            *(["--list"] if a.list else []))
     elif step == "focus":
         _py("pipeline.focus_sheet", "--project", j, "--sheet", "--check")
     elif step == "thumb_render":
@@ -307,6 +311,10 @@ def main(argv=None):
     p = sp.add_parser("run"); p.add_argument("step"); p.add_argument("--job"); p.add_argument("--days", type=int)
     p.add_argument("--pages", nargs="*"); p.add_argument("--commons", nargs="*")
     p.add_argument("--auto"); p.add_argument("--months", nargs="*")
+    for x in ("person", "event", "place", "decade", "keyword", "scene"):
+        p.add_argument(f"--{x}", help="run library: 素材ライブラリの絞り込み")
+    p.add_argument("--kind-filter", dest="kind", choices=["image", "video"], help="run library: 写真か映像か")
+    p.add_argument("--n", type=int, help="run library: 取り出す件数"); p.add_argument("--list", action="store_true")
     p.add_argument("--since", help="run watch: この日付以降を新着として一覧にする(YYYY-MM-DD)")
     p.add_argument("--video-id"); p.add_argument("--ctr", type=float); p.add_argument("--impressions", type=int); p.add_argument("--views", type=int)
     a = ap.parse_args(argv)

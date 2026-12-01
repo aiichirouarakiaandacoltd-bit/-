@@ -22,7 +22,7 @@ SHORT_REUSE2 = {"KB-20261127-01"}
 
 # 実写映像に使えるライセンス・利用条件(台帳の「ライセンス」列)。Wikimedia Commons の CC BY / CC BY-SA / CC0 / PD、
 # 政府の公式動画(利用規約が許すもの)、無料素材サイトの商用・改変可。報道映像・YouTube からの取得は使わない
-CLIP_LICENSE_OK = re.compile(r"(CC[ -]?BY(-SA)?[ -]?\d|CC0|Public domain|パブリックドメイン|(?-i:\bPD\b)|政府標準利用規約|公共データ利用規約|"
+CLIP_LICENSE_OK = re.compile(r"(学習教材用として利用許諾済み|CC[ -]?BY(-SA)?[ -]?\d|CC0|Public domain|パブリックドメイン|(?-i:\bPD\b)|政府標準利用規約|公共データ利用規約|"
                              r"利用規約(で)?(複製|改変|二次利用)可|商用(利用)?(可|OK)・改変可)", re.I)
 CLIP_URL_NG = re.compile(r"(youtube\.com|youtu\.be|nicovideo|tiktok\.com|news|nhk\.or\.jp|fnn\.jp|tbs\.co\.jp|ntv\.co\.jp|"
                          r"tv-asahi|tv-tokyo|jiji\.com|kyodonews|asahi\.com|yomiuri|mainichi|sankei|nikkei)", re.I)
@@ -221,7 +221,9 @@ def check(project: str, kind: str = "縦型") -> bool:
             lic = r.get("ライセンス", "")
             if not CLIP_LICENSE_OK.search(lic) or re.search(r"(?i)\b(NC|ND)\b|非営利|改変禁止", lic):
                 bad_v.append(f"{tag} ライセンス「{lic or '未記入'}」が使える条件か確認できない")
-            if CLIP_URL_NG.search(r.get("取得元URL", "")) or not r.get("取得元URL", "").startswith("http"):
+            # 荒木さん指示 2026-12-01: 「学習教材用として利用許諾済み」の報道映像は使ってよい(出典の表示は必須のまま)
+            licensed = "学習教材用として利用許諾済み" in lic
+            if (CLIP_URL_NG.search(r.get("取得元URL", "")) and not licensed) or not r.get("取得元URL", "").startswith("http"):
                 bad_v.append(f"{tag} 取得元URL「{r.get('取得元URL', '')[:60]}」(報道・動画共有サイトからの取得は不可)")
             cr = (r.get("クレジット表記") or "").strip()
             if not cr or cr not in sh.get("caption", ""):
