@@ -1,0 +1,9 @@
+# 納品(長尺のみ・12/9 差し替え版)。python -m pipeline.delivery projects/KB-20261125-01/delivery.yaml
+name: 雅子さま63歳_長尺_納品_20261209
+long:
+  video: projects/KB-20261125-01/output/KB-20261125-01_横型_internal.mp4
+  ab_tests:
+    - {id: A, title: "【雅子さま63歳のお誕生日】「あの幼かった愛子が」 8回のご感想のうち7回、愛子さまについて書かれたこととは？ #雅子さま #愛子さま #皇室", thumb: projects/KB-20261125-01/thumb/thumb_A.png}
+    - {id: B, title: "【18歳から25歳まで】雅子さまがお誕生日のご感想に書かれた愛子さま 高校3年生から外国公式訪問までの8回のご感想とは？ #雅子さま #愛子さま #皇后陛下", thumb: projects/KB-20261125-01/thumb/thumb_B.png}
+    - {id: C, title: "【母と娘の言葉】雅子さま「生まれてきてありがとう」 およそ20年後の成年会見で、愛子さまがご両親に伝えたいと語られた言葉とは？ #雅子さま #愛子さま #皇室", thumb: projects/KB-20261125-01/thumb/thumb_C.png}
+  description: projects/KB-20261125-01/publish/description.txt
